@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Plan Otomatis v6.6 (PRO)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .modal { display: none; }
+        .modal.flex { display: flex; }
+        .input-field:focus { box-shadow: 0 0 0 2px #2563eb; border-color: #3b82f6; }
+        .btn-primary { background-color: #2563eb; color: white; transition: background-color 0.2s; }
+        .btn-primary:hover { background-color: #1d4ed8; }
+        .border-red-500 { border-color: #ef4444; }
+        @media print {
+            body, .container, main, section, aside, #output-container, #results { background-color: white !important; color: black !important; }
+            body * { visibility: hidden; }
+            #output-container, #output-container * { visibility: visible; }
+            #output-container { position: absolute; left: 0; top: 0; width: 100%; color: black; }
+            #pdf-btn, aside, header { display: none; }
+            .bg-blue-900\/[0-9]+, .bg-gray-800, .bg-yellow-300, .bg-green-50, .border { background-color: transparent !important; border: 1px solid #ccc !important; }
+            .text-white, .text-gray-200, .text-blue-200, .text-yellow-900, .text-green-800 { color: black !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <div class="container mx-auto p-4 md:p-6">
+        <header class="flex justify-between items-start mb-8">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-white">Marketing Plan <span class="bg-yellow-400 text-yellow-900 px-2 py-1 rounded-md text-2xl md:text-3xl">PRO</span></h1>
+                <p class="text-gray-400 mt-2">Akses Tanpa Batas Anda v6.6</p>
+            </div>
+             <button id="mengingat-btn" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold bg-gray-700 text-white hover:bg-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.5-11.5a.5.5 0 00-1 0V10a.5.5 0 00.5.5h3a.5.5 0 000-1h-2.5V6.5z" clip-rule="evenodd" /></svg>
+                Mengingat
+            </button>
+        </header>
+
+        <main class="flex flex-col lg:flex-row gap-6">
+            <aside class="w-full lg:w-1/3">
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 sticky top-6">
+                     <h2 class="text-xl font-bold text-white border-b border-gray-700 pb-3 mb-4">Isi Data Bisnis</h2>
+                    <form id="marketing-form" class="space-y-4">
+                        <input type="text" id="brand-name" class="w-full input-field px-3 py-2 border bg-gray-900 border-gray-600 rounded-md transition-colors text-white" placeholder="Nama Brand Anda">
+                        <select id="product-type" class="w-full form-select input-field px-3 py-2 border bg-gray-900 border-gray-600 rounded-md transition-colors text-white"><option value="">-- Pilih Jenis Produk/Jasa --</option><option>Produk Fisik (B2C)</option><option>Jasa untuk Konsumen (B2C)</option><option>Produk Digital</option><option>Jasa untuk Bisnis (B2B)</option></select>
+                        <select id="brand-voice" class="w-full form-select input-field px-3 py-2 border bg-gray-900 border-gray-600 rounded-md transition-colors text-white"><option value="">-- Pilih Gaya Komunikasi --</option><option>Fun & Santai</option><option>Profesional & Edukatif</option><option>Inspiratif & Hangat</option><option>Mewah & Eksklusif</option></select>
+                        <select id="usp" class="w-full form-select input-field px-3 py-2 border bg-gray-900 border-gray-600 rounded-md transition-colors text-white"><option value="">-- Pilih Keunggulan Utama --</option><option>Harga Paling Terjangkau</option><option>Kualitas Terbaik/Premium</option><option>Pelayanan Paling Cepat/Mudah</option><option>Paling Inovatif/Unik</option></select>
+                        <select id="goal" class="w-full form-select input-field px-3 py-2 border bg-gray-900 border-gray-600 rounded-md transition-colors text-white"><option value="">-- Pilih Tujuan Marketing --</option><option>Brand Awareness</option><option>Mendapatkan Leads</option><option>Meningkatkan Penjualan</option></select>
+                        <select id="audience" class="w-full form-select input-field px-3 py-2 border bg-gray-900 border-gray-600 rounded-md transition-colors text-white"><option value="">-- Pilih Target Audiens --</option><option>Remaja (13-20 thn)</option><option>Dewasa Muda (21-35 thn)</option><option>Dewasa (36-50 thn)</option></select>
+                        
+                        <div class="border-t border-gray-700 pt-4 mt-4 space-y-4">
+                            <h3 class="font-bold text-gray-300 text-lg">Analisis Kompetitor (Opsional)</h3>
+                            <input type="text" id="competitor-name" class="w-full input-field px-3 py-2 border bg-gray-900 border-gray-600 rounded-md text-white" placeholder="Nama Kompetitor Utama">
+                            <input type="text" id="competitor-usp" class="w-full input-field px-3 py-2 border bg-gray-900 border-gray-600 rounded-md text-white" placeholder="Keunggulan Utama Mereka">
+                        </div>
+
+                        <button type="submit" class="w-full mt-4 px-4 py-3 rounded-lg font-bold text-lg btn-primary flex items-center justify-center gap-2">Buat Rencana Sekarang!</button>
+                    </form>
+                </div>
+            </aside>
+
+            <section class="w-full lg:w-2/3">
+                <div id="output-container" class="bg-gray-800 p-6 md:p-8 rounded-xl shadow-lg border border-gray-700 min-h-[600px]">
+                    <div id="placeholder" class="text-center h-full flex flex-col justify-center items-center"><svg class="w-20 h-20 text-gray-600 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><h2 class="text-2xl font-bold text-gray-300">Marketing Plan Anda Siap Dibuat</h2><p class="text-gray-400 mt-2 max-w-md mx-auto">Isi semua data di sebelah kiri dan klik "Buat Rencana" untuk melihat rekomendasi strategi.</p></div>
+                    <div id="results" class="hidden"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- History Modal -->
+    <div id="history-modal" class="modal fixed inset-0 bg-black bg-opacity-60 justify-center items-center p-4 z-50">
+        <div class="bg-gray-800 border border-gray-700 rounded-xl shadow-2xl w-full max-w-2xl transform transition-all max-h-[80vh] flex flex-col">
+            <div class="p-5 border-b border-gray-700 flex justify-between items-center"><h3 class="text-xl font-bold text-white">Mengingat Rencana Anda</h3><button class="js-close-modal text-gray-400 hover:text-white text-2xl">&times;</button></div>
+            <div id="history-list" class="p-5 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const HISTORY_KEY = 'marketingPlanPro_v6.6_history';
+        const MAX_HISTORY = 20;
+
+        const form = document.getElementById('marketing-form');
+        const allInputs = Array.from(form.querySelectorAll('select, input[type="text"]'));
+        const requiredInputs = allInputs.slice(0, 6);
+        const resultsEl = document.getElementById('results');
+        const placeholderEl = document.getElementById('placeholder');
+        const historyModal = document.getElementById('history-modal');
+        const historyListEl = document.getElementById('history-list');
+        const mengingatBtn = document.getElementById('mengingat-btn');
+        const closeModalButtons = document.querySelectorAll('.js-close-modal');
+        
+        let history = [];
+
+        const loadHistory = () => { try { history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch (e) { history = []; } };
+        const saveHistory = () => { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); };
+        
+        const renderHistory = () => {
+            historyListEl.innerHTML = history.length === 0 ? '<p class="text-center text-gray-400">Belum ada riwayat rencana.</p>' : '';
+            history.forEach((item, index) => {
+                const el = document.createElement('div');
+                el.className = 'p-4 border border-gray-700 bg-gray-900/50 rounded-lg mb-3 cursor-pointer hover:bg-gray-700/50';
+                el.innerHTML = `<div class="flex justify-between items-center"><div><p class="font-bold text-lg text-white">${item.inputs.brandName}</p><p class="text-sm text-gray-400">${new Date(item.timestamp).toLocaleString('id-ID')}</p></div><button class="text-red-500 hover:text-red-400 font-semibold" data-index="${index}">Hapus</button></div>`;
+                el.querySelector('div > div').addEventListener('click', () => {
+                    Object.keys(item.inputs).forEach(key => form.querySelector(`#${key}`).value = item.inputs[key] || '');
+                    renderResults(item.inputs);
+                    historyModal.classList.remove('flex');
+                });
+                el.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); history.splice(index, 1); saveHistory(); renderHistory(); });
+                historyListEl.appendChild(el);
+            });
+        };
+        
+        const STRATEGY_DB = {
+            'Meningkatkan PenjualanRemaja (13-20 thn)Produk Fisik (B2C)Fun & SantaiHarga Paling Terjangkau': { 
+                channel1: 'TikTok', channel2: 'Instagram Reels', kpi: 'Jumlah Pesanan', 
+                c1_tactics: ['Buat konten "Spill Racun Shopee" yang menampilkan produk Anda.', 'Gunakan sound viral untuk video transisi "before-after" memakai produk.', 'Adakan sesi Live Shopping dengan diskon khusus penonton.', 'Jalankan TikTok Ads dengan objektif "Shop Purchases".'],
+                c2_tactics: ['Adakan "Flash Sale" dadakan yang diumumkan hanya via Instagram Stories.', 'Kolaborasi dengan micro-influencer (di bawah 10k followers) untuk review produk.', 'Gunakan stiker "Link" di Stories untuk mengarahkan langsung ke halaman produk.', 'Buat konten Reels "Get Ready With Me" (GRWM) yang menampilkan produkmu.']
+            },
+            'Mendapatkan LeadsDewasa (36-50 thn)Jasa untuk Bisnis (B2B)Profesional & EdukatifKualitas Terbaik/Premium': { 
+                channel1: 'LinkedIn', channel2: 'Website (SEO)', kpi: 'Jumlah Leads Berkualitas', 
+                c1_tactics: ['Tulis artikel mendalam tentang solusi untuk masalah umum di industri klien.', 'Posting studi kasus singkat dalam format carousel yang menunjukkan hasil nyata.', 'Komentari postingan para decision-maker di industri target Anda dengan insight berharga.', 'Jalankan LinkedIn Ads yang menargetkan jabatan spesifik dengan penawaran e-book.'],
+                c2_tactics: ['Buat halaman unduh gratis "Panduan Lengkap [Topik Anda]".', 'Tulis artikel blog yang menargetkan kata kunci "long-tail" (misal: "jasa konsultan pajak untuk startup").', 'Pasang form "Jadwalkan Konsultasi Gratis" yang jelas di setiap halaman jasa.', 'Optimalkan kecepatan loading website Anda agar di bawah 3 detik.']
+            },
+            'Brand AwarenessDewasa Muda (21-35 thn)Produk DigitalProfesional & EdukatifPaling Inovatif/Unik': { 
+                channel1: 'Threads', channel2: 'YouTube', kpi: 'Engagement & Jangkauan', 
+                c1_tactics: ['Buat thread (utas) yang membedah satu fitur inovatif produk Anda secara mendalam.', 'Ajak diskusi dengan mengajukan pertanyaan provokatif terkait industri Anda.', 'Bagikan "behind the scenes" proses development produk Anda untuk membangun transparansi.', 'Repost konten Threads Anda ke Instagram Stories untuk jangkauan lebih luas.'],
+                c2_tactics: ['Buat video tutorial singkat (di bawah 5 menit) tentang cara menggunakan satu fitur kunci.', 'Wawancara seorang ahli di industri Anda dan diskusikan tren terbaru.', 'Buat video "studi kasus" yang menunjukkan transformasi customer sebelum dan sesudah pakai produk.', 'Lakukan sesi Live Q&A bulanan untuk menjawab pertanyaan dari audiens.']
+            }
+        };
+        const DEFAULT_STRATEGY = { channel1: 'Instagram', channel2: 'TikTok', kpi: 'Engagement Rate', c1_tactics: ['Posting konten yang memperkenalkan keunikan produk Anda secara konsisten.', 'Berinteraksi dengan audiens Anda melalui kolom komentar dan DM.', 'Gunakan fitur Stories untuk polling atau Q&A.', 'Bagikan testimoni dari pelanggan yang sudah puas.'], c2_tactics: ['Buat konten video pendek yang mengikuti tren yang relevan dengan produk Anda.', 'Gunakan sound yang sedang viral.', 'Adakan challenge atau duet yang berhubungan dengan brand Anda.', 'Tunjukkan proses "behind the scenes" bisnis Anda.']};
+        const ICONS = { 'TikTok': '🎵', 'Instagram Reels': '📸', 'LinkedIn': '💼', 'Website (SEO)': '🌐', 'YouTube': '📺', 'Instagram': '🖼️', 'Facebook': '👍', 'Threads': '✍️' };
+        const validateForm = () => { let isValid = true; requiredInputs.forEach(input => { input.classList.remove('border-red-500'); if (!input.value) { input.classList.add('border-red-500'); isValid = false; } }); return isValid; };
+        const generateContentIdeas = (goal) => { if (goal === 'Brand Awareness') return ['Buat konten video "A Day In My Life" yang berhubungan dengan bisnis Anda.', 'Adakan giveaway kolaborasi dengan brand lain yang audiensnya serupa.']; if (goal === 'Mendapatkan Leads') return ['Tawarkan sesi konsultasi gratis 15 menit bagi 10 pendaftar pertama.', 'Buat kuis interaktif yang hasilnya akan dikirimkan ke email peserta.']; if (goal === 'Meningkatkan Penjualan') return ['Luncurkan produk edisi terbatas (limited edition) untuk menciptakan urgensi.', 'Buat program loyalitas di mana pelanggan mendapatkan poin setiap belanja.']; return ['Lakukan riset tren konten yang sedang populer di industri Anda.', 'Repurpose konten lama Anda menjadi format baru.']; };
+        const getRandomTactics = (tacticsArray) => { const shuffled = [...tacticsArray].sort(() => 0.5 - Math.random()); return shuffled.slice(0, 2); };
+
+        const renderResults = (planData) => {
+             const key = `${planData.goal}${planData.audience}${planData.productType}${planData.brandVoice}${planData.usp}`;
+             const strategy = STRATEGY_DB[key] || DEFAULT_STRATEGY;
+             const [tactic1a, tactic1b] = getRandomTactics(strategy.c1_tactics);
+             const [tactic2a, tactic2b] = getRandomTactics(strategy.c2_tactics);
+             let keyMessage = `Berdasarkan analisis, fokus utama strategi marketing Anda adalah untuk **${planData.goal.toLowerCase()}**. Misi kita adalah menarik perhatian **${planData.audience.toLowerCase()}** dengan secara konsisten menonjolkan keunggulan kompetitif utama Anda: **${planData.usp.toLowerCase()}**. Seluruh komunikasi akan dibalut dengan gaya yang **${planData.brandVoice.toLowerCase()}** untuk membangun koneksi yang lebih kuat dan otentik dengan audiens.`;
+             if (planData.competitorName && planData.competitorUsp) { keyMessage += `<br><br><strong>Analisis Kompetitor:</strong> Perlu diwaspadai bahwa kompetitor utama, <strong>${planData.competitorName}</strong>, memiliki kekuatan pada aspek <strong>${planData.competitorUsp}</strong>. Oleh karena itu, strategi kita harus secara cerdas menonjolkan keunikan kita sebagai pembeda yang jelas di pasar.` }
+             const contentIdeas = generateContentIdeas(planData.goal);
+             resultsEl.innerHTML = `<div class="space-y-6"><div class="flex justify-between items-center"><div><p class="text-sm text-blue-400 font-semibold">MARKETING PLAN UNTUK:</p><h2 class="text-3xl font-bold text-white">${planData.brandName}</h2></div><button id="pdf-btn" class="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold bg-gray-700 text-white hover:bg-gray-600"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3v-2a3 3 0 00-3-3H7a3 3 0 00-3 3v2H3a1 1 0 110-2V4zm2 2v1h8V6H6zm1 3v1h6V9H7z" clip-rule="evenodd" /></svg>Ekspor ke PDF</button></div><div class="p-5 bg-blue-900/20 rounded-lg border border-blue-500/30"><h3 class="font-bold text-lg text-blue-200 mb-2">Ringkasan Strategi</h3><p class="text-gray-300 leading-relaxed">${keyMessage}</p></div><div><h3 class="font-bold text-lg text-white mb-3">Rekomendasi Channel & Taktik</h3><div class="grid md:grid-cols-2 gap-4"><div class="border border-gray-700 p-4 rounded-lg bg-gray-900/50"><p class="text-xl font-bold text-white">${ICONS[strategy.channel1] || '🚀'} ${strategy.channel1}</p><p class="text-sm text-gray-400 mt-1 mb-3">Platform ini ideal karena ${planData.audience.toLowerCase()} aktif di sini mencari konten hiburan dan produk.</p><ul class="list-disc list-inside mt-2 text-gray-300 space-y-1 pl-2"><li>${tactic1a}</li><li>${tactic1b}</li></ul></div><div class="border border-gray-700 p-4 rounded-lg bg-gray-900/50"><p class="text-xl font-bold text-white">${ICONS[strategy.channel2] || '🚀'} ${strategy.channel2}</p><p class="text-sm text-gray-400 mt-1 mb-3">Gunakan channel ini untuk membangun komunitas dan trust dengan konten yang lebih mendalam.</p><ul class="list-disc list-inside mt-2 text-gray-300 space-y-1 pl-2"><li>${tactic2a}</li><li>${tactic2b}</li></ul></div></div></div><div class="p-4 bg-yellow-300/10 rounded-lg border border-yellow-500/20"><h3 class="font-bold text-yellow-300 mb-2 text-lg">💡 Ide Konten Tambahan</h3><ul class="list-disc list-inside text-gray-300 space-y-1"><li>${contentIdeas[0]}</li><li>${contentIdeas[1]}</li></ul></div><div class="pt-4 border-t border-gray-700"><h3 class="font-bold text-lg text-white mb-2">Metrik Keberhasilan Utama (KPI)</h3><p class="text-blue-300 font-bold text-2xl bg-blue-900/20 inline-block px-3 py-1 rounded-md border border-blue-500/30">${strategy.kpi}</p></div></div>`;
+             placeholderEl.classList.add('hidden'); resultsEl.classList.remove('hidden');
+             document.getElementById('pdf-btn').addEventListener('click', () => { window.print(); });
+        };
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (validateForm()) {
+                const formData = allInputs.reduce((acc, input) => { acc[input.id.replace(/-/g, '')] = input.value; return acc; }, {});
+                const planData = { productType: formData.producttype, brandVoice: formData.brandvoice, usp: formData.usp, goal: formData.goal, audience: formData.audience, brandName: formData.brandname, competitorName: formData.competitorname, competitorUsp: formData.competitorusp };
+                history.unshift({ inputs: planData, timestamp: new Date().toISOString() });
+                if (history.length > MAX_HISTORY) history.pop();
+                saveHistory();
+                renderResults(planData);
+            }
+        });
+        
+        requiredInputs.forEach(input => { input.addEventListener('input', () => { if (input.value) input.classList.remove('border-red-500'); }); });
+        mengingatBtn.addEventListener('click', () => { renderHistory(); historyModal.classList.add('flex'); });
+        closeModalButtons.forEach(btn => btn.addEventListener('click', () => btn.closest('.modal').classList.remove('flex')));
+
+        loadHistory();
+    });
+    </script>
+</body>
+</html>
